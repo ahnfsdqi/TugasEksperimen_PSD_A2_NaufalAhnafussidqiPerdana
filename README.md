@@ -1,24 +1,32 @@
-readme_content = """# Eksperimen Pengolahan Sinyal Digital (PSD)
+# Tugas Eksperimen Pengolahan Sinyal Digital (PSD) - Kelas A2
 
-Dokumentasi ini berisi laporan praktikum dan eksperimen Pengolahan Sinyal Digital (PSD) untuk sinyal diskrit 1-Dimensi (1D) serta operasi spasial pada citra 2-Dimensi (2D). Seluruh eksperimen diimplementasikan menggunakan Python di dalam Jupyter Notebook.
+## 👤 Identitas Mahasiswa
+* **Nama:** Naufal Ahnafussidqi Perdana
+* **NIM:** 452024611023
+* **Kelas:** A2
+* **Program Studi:** Teknik Informatika
 
 ---
 
 ## 📂 Struktur Eksperimen
 
-### Bagian A: Operasi pada Sinyal 1D
-* **A.1 Membuat Sinyal Diskrit:** Pembangkitan sinyal diskrit sinusoidal $x_1[n] = \\sin(0.25 \\pi n)$ dan sinyal *Unit Step* $x_2[n]$ dengan kondisi kontingensi $n \\geq 8$.
-* **A.2 Operasi Penjumlahan Sinyal:** Penjumlahan dua sinyal secara *element-wise* untuk melihat superposisi amplitudo sinyal asli.
-* **A.3 Operasi Penggeseran Sinyal (Time Shifting):** Implementasi fungsi kustom untuk pergeseran sinyal (*advance* dan *delay*) guna menganalisis pergeseran waktu fasa sinyal diskrit.
+Notebook ini dibagi menjadi 3 bagian utama dengan rincian operasi sebagai berikut:
 
-### Bagian B: Operasi pada Citra 2D
-* **B.1 Penggeseran Citra (Spasial):** Implementasi transformasi translasi 2D menggunakan matriks transformasi Affine `cv2.warpAffine` dengan pergeseran arah vertikal ($\Delta i$) dan horizontal ($\Delta j$).
+### 🔹 Bagian A: Operasi pada Sinyal 1D
+Fokus pada manipulasi sinyal diskrit dasar menggunakan representasi matematis dan grafis (`plt.stem`):
+* **A.1 Membuat Sinyal Diskrit:** Membangkitkan sinyal sinusoidal ($x_1[n]$) dan sinyal Unit Step ($x_2[n]$).
+* **A.2 Operasi Penjumlahan Sinyal:** Penjumlahan secara *element-wise* antara dua sinyal diskrit berbeda.
+* **A.3 Operasi Penggeseran Sinyal:** Menggeser sinyal ke arah kanan (*Delay*) dan kiri (*Advance*).
+* **A.4 Operasi Amplifikasi Sinyal:** Mengalikan amplitudo sinyal dengan suatu konstanta skalar.
 
----
+### 🔹 Bagian B: Operasi pada Citra 2D
+Menerapkan konsep pengolahan sinyal digital pada matriks dua dimensi berupa data citra menggunakan pustaka OpenCV dan Pillow:
+* **B.1 Membaca dan Menampilkan Citra:** Memuat berkas gambar dalam mode *grayscale* maupun berwarna.
+* **B.2 Operasi Penjumlahan Citra:** Melakukan kombinasi atau perpaduan nilai piksel antar-citra.
+* **B.3 Operasi Penggeseran Citra (Translasi):** Menggeser posisi citra berdasarkan koordinat $\Delta i$ dan $\Delta j$.
+* **B.4 Operasi Amplifikasi Citra:** Mengatur kecerahan citra melalui perkalian skalar nilai intensitas piksel.
 
-## 🛠️ Prasyarat & Library
-
-Proyek ini memerlukan beberapa library Python untuk komputasi numerik, visualisasi, dan pengolahan citra. Pastikan Anda telah menginstalnya sebelum menjalankan notebook:
-
-```bash
-pip install numpy matplotlib opencv-python pillow
+### 🔹 Bagian C: Uji Sistem Linier
+Melakukan pembuktian matematis dan eksperimental apakah suatu sistem bersifat linier melalui dua parameter:
+* **C.1 Uji Homogenitas:** Memastikan sistem memenuhi sifat penskalaan skalar ($T\{a \cdot x[n]\} = a \cdot T\{x[n]\}$).
+* **C.2 Uji Additivitas:** Memastikan sistem memenuhi sifat penjumlahan ($T\{x_1[n] + x_2[n]\} = T\{x_1[n]\} + T\{x_2[n]\}$).
